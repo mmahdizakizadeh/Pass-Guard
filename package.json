@@ -1,0 +1,14 @@
+{
+  "name": "pass-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A client-side password strength checker built with HTML, CSS, and JavaScript.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
