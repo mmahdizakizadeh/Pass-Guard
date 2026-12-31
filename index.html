@@ -1,104 +1,313 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PassGuard — Password Strength Checker</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
-</head>
+    <meta
+      name="description"
+      content="Check password strength in real time with Pass Guard. Evaluate password requirements directly in your browser."
+    />
 
-<body>
-    <div class="background">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
+    <meta name="theme-color" content="#080b14" />
+
+    <title>Pass Guard — Password Strength Checker</title>
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <div class="background" aria-hidden="true">
+      <span class="background-orb background-orb--one"></span>
+      <span class="background-orb background-orb--two"></span>
     </div>
 
-    <main class="password-card">
+    <main class="page-shell">
+      <article class="password-card">
+        <!-- Header -->
+        <header class="card-header">
+          <div class="brand-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2L20 5.5V11.5C20 16.5 16.6 20.5 12 22C7.4 20.5 4 16.5 4 11.5V5.5L12 2Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
 
-        <div class="card-header">
-            <div class="lock-icon">
-                <i class="ri-shield-keyhole-line"></i>
-            </div>
-            <div>
-                <h1>Create A Strong Password</h1>
-                <p>Make your password stronger and more secure</p>
-            </div>
-        </div>
+              <path
+                d="M9 12L11 14L15.5 9.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
 
-        <div class="inputBox">
-            <input type="password" id="inp" autocomplete="new-password" required>
-            <label for="inp">Enter Your Password</label>
-            <button id="eyeBtn" type="button">
-                <i class="ri-eye-line"></i>
+          <div class="card-header__content">
+            <h1>Create a Strong Password</h1>
+
+            <p>Make your password stronger and more secure.</p>
+          </div>
+        </header>
+
+        <!-- Password Input -->
+        <section class="password-section">
+          <label class="password-label" for="password">
+            Enter your password
+          </label>
+
+          <div class="password-input-wrapper">
+            <input
+              type="password"
+              id="password"
+              autocomplete="new-password"
+              autocapitalize="off"
+              spellcheck="false"
+              inputmode="text"
+              aria-describedby="password-help"
+              placeholder="Enter your password"
+            />
+
+            <button
+              class="visibility-button"
+              id="toggle-password-visibility"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+              aria-controls="password"
+            >
+              <!-- Show password icon -->
+              <svg
+                data-icon-show
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 12S5.5 5 12 5S22 12 22 12S18.5 19 12 19S2 12 2 12Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+              </svg>
+
+              <!-- Hide password icon -->
+              <svg
+                data-icon-hide
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                hidden
+              >
+                <path
+                  d="M3 3L21 21"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+
+                <path
+                  d="M10.6 10.6C10.2 11 10 11.5 10 12C10 13.1 10.9 14 12 14C12.5 14 13 13.8 13.4 13.4"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+
+                <path
+                  d="M9.9 5.2C10.6 5.1 11.3 5 12 5C18.5 5 22 12 22 12C21.3 13.4 20.3 14.7 19.1 15.8"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+
+                <path
+                  d="M6.2 6.2C3.5 8.1 2 12 2 12S5.5 19 12 19C13.4 19 14.7 18.7 15.9 18"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
             </button>
-        </div>
+          </div>
 
-        <div class="passwordStatus">
-            <div class="statusTop">
-                <div>
-                    <span>Password Strength</span>
-                    <strong id="pStatus">Weak</strong>
-                </div>
+          <p class="field-help" id="password-help">
+            Your password is evaluated locally in your browser.
+          </p>
+        </section>
 
-                <span id="strengthIcon" class="statsuIcon">
-                    <i class="ri-shield-line"></i>
+        <!-- Password Strength -->
+        <section
+          class="password-status"
+          id="password-strength"
+          data-strength="empty"
+          aria-labelledby="strength-heading"
+        >
+          <div class="status-header">
+            <div class="status-header__content">
+              <h2 id="strength-heading">Password Strength</h2>
+
+              <div class="status-details">
+                <span
+                  class="strength-label"
+                  id="strength-label"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  Not evaluated
                 </span>
 
+                <span class="criteria-count" id="criteria-count">
+                  0 of 5 met
+                </span>
+              </div>
             </div>
 
-            <div class="range">
-                <div class="rangeStatus"></div>
+            <div class="strength-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2L20 5.5V11.5C20 16.5 16.6 20.5 12 22C7.4 20.5 4 16.5 4 11.5V5.5L12 2Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+              </svg>
             </div>
-        </div>
+          </div>
 
-        <div class="requirements">
-            <div class="requirements-title">
-                <span>Password Requirements</span>
-                <i class="ri-information-line"></i>
-            </div>
+          <div
+            class="strength-meter"
+            role="progressbar"
+            aria-labelledby="strength-heading"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="0"
+            aria-valuetext="0 of 5 requirements met"
+          >
+            <div class="strength-meter__fill" id="strength-meter-fill"></div>
+          </div>
+        </section>
 
-            <div class="requirements-list">
+        <!-- Password Requirements -->
+        <section
+          class="requirements-section"
+          aria-labelledby="requirements-heading"
+        >
+          <div class="requirements-header">
+            <h2 id="requirements-heading">Password Requirements</h2>
 
-                <div class="requirement" id="chars">
-                    <span class="check">
-                        <i class="ri-check-line"></i>
-                    </span>
-                    <span>At least 8 Characters</span>
-                </div>
+            <span class="requirements-info"> 5 criteria </span>
+          </div>
 
-                <div class="requirement" id="AtoZ">
-                    <span class="check">
-                        <i class="ri-check-line"></i>
-                    </span>
-                    <span>One uppercase letter (A-Z)</span>
-                </div>
+          <ul class="requirements-list">
+            <li class="requirement" data-rule="length">
+              <span class="requirement-icon" aria-hidden="true"> ✓ </span>
 
-                <div class="requirement" id="atoz">
-                    <span class="check">
-                        <i class="ri-check-line"></i>
-                    </span>
-                    <span>One lowercase letter (a-z)</span>
-                </div>
+              <span class="requirement-text"> At least 8 characters </span>
 
-                 <div class="requirement" id="num">
-                    <span class="check">
-                        <i class="ri-check-line"></i>
-                    </span>
-                    <span>One Number (0-9)</span>
-                </div>
+              <span class="sr-only" data-rule-status> Not met </span>
+            </li>
 
-                 <div class="requirement" id="speChar">
-                    <span class="check">
-                        <i class="ri-check-line"></i>
-                    </span>
-                    <span>One special character (@#$)</span>
-                </div>
-            </div>
-        </div>
+            <li class="requirement" data-rule="uppercase">
+              <span class="requirement-icon" aria-hidden="true"> ✓ </span>
+
+              <span class="requirement-text"> One uppercase letter (A-Z) </span>
+
+              <span class="sr-only" data-rule-status> Not met </span>
+            </li>
+
+            <li class="requirement" data-rule="lowercase">
+              <span class="requirement-icon" aria-hidden="true"> ✓ </span>
+
+              <span class="requirement-text"> One lowercase letter (a-z) </span>
+
+              <span class="sr-only" data-rule-status> Not met </span>
+            </li>
+
+            <li class="requirement" data-rule="number">
+              <span class="requirement-icon" aria-hidden="true"> ✓ </span>
+
+              <span class="requirement-text"> One number (0-9) </span>
+
+              <span class="sr-only" data-rule-status> Not met </span>
+            </li>
+
+            <li class="requirement" data-rule="special">
+              <span class="requirement-icon" aria-hidden="true"> ✓ </span>
+
+              <span class="requirement-text">
+                One special character (@#$)
+              </span>
+
+              <span class="sr-only" data-rule-status> Not met </span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Privacy Notice -->
+        <footer class="card-footer">
+          <span class="privacy-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="4"
+                y="10"
+                width="16"
+                height="12"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+
+              <path
+                d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+
+          <p>
+            Your password stays on this device. It is not sent to a server or
+            stored by this application.
+          </p>
+        </footer>
+      </article>
     </main>
 
-</body>
-<script src="script.js"></script>
+    <noscript>
+      <p class="noscript-message">
+        JavaScript is required to evaluate password strength.
+      </p>
+    </noscript>
+  </body>
 </html>
