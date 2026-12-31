@@ -1,0 +1,379 @@
+.password-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: 14px;
+  background: var(--color-surface-secondary);
+  transition: var(--transition-fast);
+}
+
+.password-input-wrapper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+.password-input-wrapper input {
+  width: 100%;
+
+  height: 100%;
+
+  min-width: 0;
+
+  padding: 0 58px 0 17px;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: var(--color-text);
+
+  font-size: 16px;
+
+  letter-spacing: 0.3px;
+}
+
+.password-input-wrapper input::placeholder {
+  color: #7e8799;
+
+  font-size: 14px;
+
+  letter-spacing: normal;
+}
+
+.password-input-wrapper input:focus-visible {
+  outline: none;
+}
+
+
+.visibility-button {
+  position: absolute;
+
+  right: 8px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 44px;
+
+  height: 44px;
+
+  display: grid;
+
+  place-items: center;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: var(--color-text-muted);
+
+  transition: var(--transition-fast);
+}
+
+.visibility-button:hover {
+  background: var(--color-surface-hover);
+
+  color: var(--color-text);
+}
+
+.visibility-button svg {
+  width: 21px;
+
+  height: 21px;
+}
+
+
+.field-help {
+  margin-top: 8px;
+
+  color: var(--color-text-muted);
+
+  font-size: 11px;
+}
+
+.status-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 12px;
+}
+
+.status-header__content h2 {
+  color: var(--color-text-secondary);
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.status-details {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 5px;
+}
+
+.strength-label {
+  font-size: 14px;
+
+  font-weight: 700;
+
+  transition: var(--transition-normal);
+}
+
+.criteria-count {
+  color: var(--color-text-muted);
+
+  font-size: 11px;
+}
+
+
+.password-status[data-strength="empty"] .strength-label {
+  color: var(--color-text-muted);
+}
+
+.password-status[data-strength="weak"] .strength-label {
+  color: var(--color-danger);
+}
+
+.password-status[data-strength="medium"] .strength-label {
+  color: var(--color-warning);
+}
+
+.password-status[data-strength="strong"] .strength-label {
+  color: var(--color-success);
+}
+
+
+.strength-icon {
+  width: 36px;
+
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 10px;
+
+  color: var(--color-text-muted);
+
+  background: rgba(137, 146, 165, 0.1);
+
+  transition: var(--transition-normal);
+}
+
+.strength-icon svg {
+  width: 20px;
+
+  height: 20px;
+}
+
+.password-status[data-strength="weak"] .strength-icon {
+  color: var(--color-danger);
+
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.password-status[data-strength="medium"] .strength-icon {
+  color: var(--color-warning);
+
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.password-status[data-strength="strong"] .strength-icon {
+  color: var(--color-success);
+
+  background: rgba(34, 197, 94, 0.1);
+}
+
+
+.strength-meter {
+  width: 100%;
+
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: #252a38;
+}
+
+.strength-meter__fill {
+  width: 0%;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: var(--color-text-muted);
+
+  transition:
+    width 0.35s ease,
+    background 0.3s ease;
+}
+
+.password-status[data-strength="weak"] .strength-meter__fill {
+  background: var(--color-danger);
+}
+
+.password-status[data-strength="medium"] .strength-meter__fill {
+  background: var(--color-warning);
+}
+
+.password-status[data-strength="strong"] .strength-meter__fill {
+  background: var(--color-success);
+}
+
+
+.requirements-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 13px;
+}
+
+.requirements-header h2 {
+  color: var(--color-text-secondary);
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.requirements-info {
+  color: var(--color-text-muted);
+
+  font-size: 11px;
+}
+
+
+.requirements-list {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  list-style: none;
+}
+
+.requirement {
+  min-height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 11px;
+
+  border: 1px solid #252a38;
+
+  border-radius: 11px;
+
+  background: var(--color-surface-secondary);
+
+  color: var(--color-text-subtle);
+
+  font-size: 11px;
+
+  line-height: 1.4;
+
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.requirement:last-child {
+  grid-column: span 2;
+}
+
+
+.requirement-icon {
+  width: 23px;
+
+  height: 23px;
+
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #1d2230;
+
+  color: #596174;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  transition: var(--transition-fast);
+}
+
+
+.requirement.is-valid {
+  border-color: rgba(34, 197, 94, 0.3);
+
+  background: rgba(34, 197, 94, 0.06);
+
+  color: #d1d5db;
+}
+
+.requirement.is-valid .requirement-icon {
+  background: var(--color-success);
+
+  color: #ffffff;
+}
+
+.noscript-message {
+  position: fixed;
+  z-index: 10;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-danger);
+  border-radius: 10px;
+  background: #1f1116;
+  color: #ffffff;
+  text-align: center;
+  font-size: 13px;
+}

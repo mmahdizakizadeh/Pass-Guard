@@ -1,0 +1,95 @@
+@media (max-width: 600px) {
+  .page-shell {
+    padding: 24px 15px;
+  }
+
+  .password-card {
+    padding: 25px 22px;
+
+    border-radius: 20px;
+  }
+
+  .card-header {
+    gap: 13px;
+
+    margin-bottom: 26px;
+  }
+
+  .brand-icon {
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 13px;
+  }
+
+  .brand-icon svg {
+    width: 24px;
+
+    height: 24px;
+  }
+
+  .card-header h1 {
+    font-size: 19px;
+  }
+
+  .card-header p {
+    font-size: 12px;
+  }
+
+  .requirements-list {
+    grid-template-columns: 1fr;
+  }
+
+  .requirement:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-shell {
+    padding: 18px 12px;
+  }
+
+  .password-card {
+    padding: 21px 17px;
+  }
+
+  .card-header {
+    align-items: flex-start;
+  }
+
+  .card-header h1 {
+    font-size: 17px;
+  }
+
+  .card-header p {
+    font-size: 11px;
+  }
+
+  .password-input-wrapper {
+    height: 57px;
+  }
+
+  .password-input-wrapper input {
+    font-size: 14px;
+  }
+
+  .requirement {
+    min-height: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}
